@@ -21,7 +21,7 @@ CI runs the same checks for each change in a fresh environment. Continuous deliv
 
 ## Practice
 
-Read [the workflow](../../.github/workflows/ci.yml). Run `npm ci`, `npm run build`, and `npm test` locally in the capstone app. When your practice repo is on GitHub, open a PR, inspect its checks, and locate the first failing step after a deliberate test failure on a branch.
+Read [the workflow](../../.github/workflows/ci.yml). Run `npm ci`, `npm run build`, and `npm test` locally in the capstone app. In your own GitHub practice repository, try a deliberate test failure on a branch. Inspect the pull request checks and locate the first failing step.
 
 **Finish check** · You can explain when the workflow runs, where the test database comes from, and why a failing check should block a release.
 

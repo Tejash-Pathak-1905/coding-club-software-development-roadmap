@@ -8,7 +8,7 @@ Track a small change and review it through a GitHub pull request.
 
 1. Learn the working tree, staging area, and commit history with `git status` and `git diff`.
 2. Create branches and compare commits. Learn to resolve a small conflict in a practice repo.
-3. Use a remote to push and pull changes. Open a pull request, describe what changed, review the diff, and merge it.
+3. Use a remote to push and pull changes. In a practice repository, use a pull request to describe a change, review the diff, and merge it.
 
 ## Worked idea
 

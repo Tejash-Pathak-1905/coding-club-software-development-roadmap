@@ -19,7 +19,7 @@ Open `http://127.0.0.1:3000`. Check `/api/health` for `{"status":"ok"}`, sign in
 
 Use only practice data here. Review free instance limits and current costs before creating a service. A free web service can sleep and a free database expires. Pick the intended compute plan for the web service and the database separately. [Free instance limits](https://render.com/docs/free) · [Pricing](https://render.com/pricing)
 
-1. Push your copy to GitHub, enable Actions if your repository needs it, and verify the `CI` workflow runs on `main`. Create a Render PostgreSQL 17 database and a Git-connected Node Web Service in the same region. Use the database's **internal** URL from the service. [Render PostgreSQL setup](https://render.com/docs/postgresql-creating-connecting)
+1. Put a copy of the release exercise in your own GitHub practice repository. Enable Actions if needed and verify that the `CI` workflow runs on `main`. Create a Render PostgreSQL 17 database and a Git-connected Node Web Service in the same region. Use the database's **internal** URL from the service. [Render PostgreSQL setup](https://render.com/docs/postgresql-creating-connecting)
 2. Configure the service with the following settings.
 
    | Setting | Value |
@@ -37,7 +37,7 @@ Use only practice data here. Review free instance limits and current costs befor
 
    The package's Node engine range selects Node 26. Use Render's `PORT` environment variable as provided. The app applies pending migrations at startup. [Root directory](https://render.com/docs/monorepo-support) · [Node version](https://render.com/docs/node-version)
 3. Verify the service's first deploy over HTTPS. Repeat the local smoke test and use the service logs to distinguish build, migration, startup, and runtime errors. [Health checks](https://render.com/docs/health-checks)
-4. Set **Auto-Deploy → After CI Checks Pass** in Render. Open a small pull request that changes the page heading. Confirm tests and build pass before merging to `main`. Verify the new release shows the updated heading and the old task. A change outside the configured service root may not trigger this deploy. [Deploy and CI integration](https://render.com/docs/deploys)
+4. Set **Auto-Deploy → After CI Checks Pass** in Render. In your practice repository, test the deployment gate with a pull request that changes the page heading. Confirm tests and build pass before merging to `main`. Verify the new release shows the updated heading and the old task. A change outside the configured service root may not trigger this deploy. [Deploy and CI integration](https://render.com/docs/deploys)
 5. Optionally add your own domain using the provider's DNS records. The default hosted HTTPS URL is enough for the exercise. [Custom domains](https://render.com/docs/custom-domains)
 
 ## Practice operations

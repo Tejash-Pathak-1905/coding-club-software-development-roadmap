@@ -17,7 +17,7 @@ Use the repository alongside an editor and terminal. Read the main resource, bui
 
 Pick one module or project milestone for each meetup. Give everyone time to try the finish check independently, then pair up to compare solutions. Use the module prerequisites to help members join a session at the right level.
 
-For project sessions, keep one small issue per feature and open a pull request for peer review. Rotate who drives, reviews, and demos the result so members practice explaining their choices as well as writing code.
+For project sessions, break the work into small tasks. Take turns writing code, explaining a decision, and demonstrating the result.
 
 ## Build as you learn
 
@@ -28,11 +28,3 @@ For project sessions, keep one small issue per feature and open a pull request f
 | [Deploy and operate](projects/03-deploy-and-operate/README.md) | A production build, passing CI, a hosted release if you choose, and a practice backup and restore. |
 
 Use the [OS setup guide](guides/setup-by-operating-system.md) for Windows, macOS, and Linux. You can reach the final operations milestone entirely on your computer. GitHub exercises and the hosted deployment use separate accounts when you choose to do them.
-
-[Contributing and updating resources](CONTRIBUTING.md)
-
-## Publish your own copy
-
-Open a terminal in this folder. If you downloaded the source archive, run `git init -b main`. Review the files with `git status --short`, then run `git add .` and `git diff --staged --stat`. Commit with `git commit -m "Add software development roadmap"`.
-
-Create an empty repository on GitHub. Copy its remote URL, then run `git remote add origin YOUR_REPOSITORY_URL` and `git push -u origin main`. GitHub will then be able to run the included Actions workflow.
