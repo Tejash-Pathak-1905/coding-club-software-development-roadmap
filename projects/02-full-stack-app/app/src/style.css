@@ -1,0 +1,30 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #16302c;
+  background: #f1f6f4;
+}
+body { margin: 0; padding: 1rem; }
+main {
+  max-width: 36rem;
+  margin: 3rem auto;
+  padding: clamp(1rem, 5vw, 2rem);
+  border-radius: 1rem;
+  background: white;
+  box-shadow: 0 12px 40px #16302c14;
+}
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+h1 { margin: 0 0 1rem; }
+form { display: grid; gap: .6rem; }
+input, button { font: inherit; }
+input:not([type=checkbox]), button {
+  padding: .65rem .8rem;
+  border: 1px solid #637d77;
+  border-radius: .4rem;
+}
+input[type=checkbox] { margin-right: .6rem; accent-color: #12584a; }
+button { justify-self: start; background: #12584a; color: white; cursor: pointer; }
+button:disabled { opacity: .65; cursor: wait; }
+:focus-visible { outline: 3px solid #134bb2; outline-offset: 3px; }
+ul { padding: 0; list-style: none; }
+li { padding: .7rem 0; border-bottom: 1px solid #d7e5df; overflow-wrap: anywhere; }
+.error { color: #a12121; }

@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: tasktrail
+      POSTGRES_USER: tasktrail
+      POSTGRES_PASSWORD: local_dev_only
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - task-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tasktrail -d tasktrail"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+  app:
+    build: .
+    environment:
+      APP_PASSWORD: ${APP_PASSWORD:?Create .env from .env.example}
+      DATABASE_URL: postgresql://tasktrail:local_dev_only@db:5432/tasktrail
+      PORT: "3000"
+      HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  task-data:
