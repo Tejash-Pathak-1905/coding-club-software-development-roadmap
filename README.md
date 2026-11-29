@@ -13,12 +13,6 @@ A hands-on curriculum for Coding Club members and mentors. Learn to build, test,
 
 Use the repository alongside an editor and terminal. Read the main resource, build the exercise from the instructions, and use the finish check to decide when to move on. Use the [glossary](guides/glossary.md) whenever a term is unfamiliar.
 
-## Use this in your coding club
-
-Pick one module or project milestone for each meetup. Give everyone time to try the finish check independently, then pair up to compare solutions. Use the module prerequisites to help members join a session at the right level.
-
-For project sessions, break the work into small tasks. Take turns writing code, explaining a decision, and demonstrating the result.
-
 ## Build as you learn
 
 | Project | What you make |
