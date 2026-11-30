@@ -2,23 +2,40 @@
 
 Trace a web request and connect to an authorized SSH host.
 
-**Before you start** · [01 · Computer, terminal, and development setup](../01-computer-terminal-and-dev-setup/README.md) Use the finish check in any prerequisite to decide whether to review it.
+**Before you start** · [01 · Computer, terminal, and development setup](../01-computer-terminal-and-dev-setup/README.md)
 
-## Learn in this order
+## Addresses, names, and ports
 
-1. Learn IP addresses, loopback, ports, and the difference between an address and a service.
-2. Follow DNS resolution, TCP connection, TLS negotiation, and a basic HTTP request. Read the method, status code, headers, and body.
-3. Understand SSH key pairs and host fingerprints. Practice only with a host you own or are authorized to access.
+An IP address identifies a network endpoint. A port identifies a listening service at that address. In `http://127.0.0.1:3000/`, `127.0.0.1` is IPv4 loopback, `3000` is the port, and `/` is the path. Loopback traffic stays on the current machine or container. A process bound to loopback only accepts connections from that network environment.
 
-## Worked idea
+A hostname such as `example.com` is easier to remember than an address. A DNS resolver looks up records for the name. An `A` record supplies an IPv4 address, an `AAAA` record supplies an IPv6 address, and a `CNAME` points one name to another. Resolvers can cache answers for a period set by the record. When a domain changes, different clients may briefly use different cached answers.
 
-`http://127.0.0.1:3000/` identifies a service on your machine. `https://example.com/` uses a name, normally port 443, and a TLS connection. A DNS lookup returns records, while HTTP returns a response from an application.
+## Follow an HTTP request
 
-## Resources
+For a typical HTTPS exchange over TCP, the browser resolves the name, connects to the server’s port (usually `443`), and negotiates TLS before exchanging HTTP. TLS encrypts the traffic and lets the browser verify the server’s identity using its certificate. HTTP supplies the method, path, headers, and body. The server replies with a status, its own headers, and optionally a body.
 
-- Read how clients and servers exchange requests and responses. [MDN overview of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview)
-- Follow a resolver lookup and learn what caching changes. [AWS introduction to DNS](https://aws.amazon.com/route53/what-is-dns/)
-- Follow the key, agent, and connection-test sections if you use GitHub. [GitHub SSH guide](https://docs.github.com/en/authentication/connecting-to-github-with-ssh)
+Try this with the included [HTTP server](http.mjs). From this module folder, run `node http.mjs`. Leave that process running. In another terminal run:
+
+~~~sh
+curl -i http://127.0.0.1:3000/
+~~~
+
+On Windows PowerShell, use `curl.exe` instead. The response includes `200 OK`, a `Content-Type` header, and `Hello over HTTP!`. Stop the server with Ctrl+C and repeat the request. A connection error means you never received an HTTP response. A `404` means a server answered but could not find the requested resource.
+
+| Result | First layer to inspect |
+| --- | --- |
+| Name cannot be resolved | DNS spelling, records, or resolver. |
+| Connection refused | Whether a process is listening at the address and port. |
+| Certificate mismatch | The requested hostname and the server’s TLS certificate. |
+| HTTP `500` | The application logs and its dependencies. |
+
+## Understand an SSH connection
+
+SSH is a secure protocol for remote terminal access and Git transport. The server has a **host key** that helps you verify which server you reached. If you authenticate with a key pair, you keep the private key on your computer and register the corresponding public key with the service. The private key stays local during authentication. For a first connection, compare the presented host fingerprint with a trusted published value or one provided by your administrator. A changed fingerprint needs investigation.
+
+On a system you own or are authorized to use, `ssh user@hostname` asks the remote host to authenticate that account. Commands entered after a successful interactive login run on the remote machine. Use `exit` to close the remote session.
+
+**Check your understanding** · DNS supplies an address. A TCP connection reaches a listener. HTTP status codes only appear after the connection succeeds and a server sends an HTTP response.
 
 ## Practice
 
@@ -27,6 +44,12 @@ Run `nslookup example.com` and `curl -i https://example.com` (`curl.exe` in Wind
 **Finish check** · Point out DNS output, an HTTP status and header, and the local port. For SSH, identify the host key and the key pair used to authenticate you.
 
 **If you get stuck** · Connection refused usually means nothing is listening on that address and port. A TLS error happens before you get an HTTP response. Keep private keys private.
+
+## Further reading
+
+- Read how clients and servers exchange requests and responses. [MDN overview of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview)
+- Follow a resolver lookup and learn what caching changes. [AWS introduction to DNS](https://aws.amazon.com/route53/what-is-dns/)
+- Follow the key, agent, and connection-test sections if you use GitHub. [GitHub SSH guide](https://docs.github.com/en/authentication/connecting-to-github-with-ssh)
 
 ## Continue
 

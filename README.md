@@ -1,6 +1,6 @@
 # Coding Club Software Development Roadmap
 
-A hands-on curriculum for Coding Club members and mentors. Learn to build, test, deploy, and maintain a web application. The roadmap starts with your first terminal command and ends with a working release and a recovery drill. Every module has prerequisites, a short reading list, an exercise, and a finish check.
+A hands-on curriculum for Coding Club members and mentors. Learn to build, test, deploy, and maintain a web application. The roadmap starts with your first terminal command and ends with a working release and a recovery drill. Each module teaches the concepts in its own README with worked examples and a practice exercise. Further reading is available at the end of each lesson.
 
 ## Start here
 
@@ -11,13 +11,13 @@ A hands-on curriculum for Coding Club members and mentors. Learn to build, test,
 | Focus on frontend, backend, or deployment | Choose a [focused route](ROADMAP.md#focused-routes). |
 | Understand your stack options | Read [Choosing a tech stack](guides/choosing-a-tech-stack.md). |
 
-Use the repository alongside an editor and terminal. Read the main resource, build the exercise from the instructions, and use the finish check to decide when to move on. Use the [glossary](guides/glossary.md) whenever a term is unfamiliar.
+Use the repository alongside an editor and terminal. Read the lesson, try its examples and exercise, and use the finish check to decide when to move on. Use the [glossary](guides/glossary.md) whenever a term is unfamiliar.
 
 ## Repository guide
 
 | Folder | What it contains |
 | --- | --- |
-| [`modules/`](#modules) | Sixteen lessons with prerequisites, curated resources, exercises, troubleshooting, and finish checks. |
+| [`modules/`](#modules) | Sixteen self-contained lessons with explanations, worked examples, exercises, troubleshooting, and optional resources. |
 | [`projects/`](#projects) | Three hands-on projects, from a JavaScript CLI to a deployed web app and recovery drill. |
 | [`guides/`](guides/) | [OS setup](guides/setup-by-operating-system.md) for Windows, macOS, and Linux, a [tech-stack comparison](guides/choosing-a-tech-stack.md), and a [glossary](guides/glossary.md). |
 | [`.github/workflows/`](.github/workflows/) | The [CI workflow](.github/workflows/ci.yml), which provisions a PostgreSQL test database, builds the capstone, and runs automated tests. |
